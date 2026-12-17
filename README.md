@@ -30,4 +30,4 @@ Rozważałem też Shopify, ale firma przyjmuje rowery do naprawy na miejscu i ni
 
 ## Użycie AI
 
-Korzystałem z ChatGPT przy konfiguracji WordPressa, rozwiązaniu problemu z adresem logowania i przygotowaniu szkicu opisu firmy oraz person.
+Korzystałem z ChatGPT przy konfiguracji WordPressa, rozwiązaniu problemu z adresem logowania i przygotowaniu szkicu opisu firmy oraz person. ChatGPT pomógł mi w sworzeniu blueprintu.
