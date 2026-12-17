@@ -1,0 +1,47 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/wp-admin/edit.php?post_type=page",
+  "login": true,
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "steps": [
+    {
+      "step": "setSiteLanguage",
+      "language": "pl_PL"
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "wordpress.org/themes",
+        "slug": "twentytwentyfive"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "contact-form-7"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "blogname": "Koło Działa",
+        "blogdescription": "Serwis rowerowy blisko domu",
+        "permalink_structure": "/%postname%/"
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\nrequire '/wordpress/wp-load.php';\n\n$pages = [\n    ['start', 'Strona główna', 'Skrzypią hamulce? Spada łańcuch? W Koło Działa zajmiemy się Twoim rowerem. Sprawdź cennik albo zajrzyj do zakładki Kontakt.'],\n    ['o-nas', 'O nas', 'Koło Działa to mały serwis rowerowy. Naprawiamy rowery, którymi jeździcie na co dzień do pracy czy na uczelnię. Na miejscu obejrzymy rower i powiemy Ci, co trzeba zrobić i ile to będzie kosztować.'],\n    ['uslugi', 'Usługi', 'Regulujemy hamulce i przerzutki, wymieniamy dętki i robimy przeglądy przed sezonem.'],\n    ['cennik', 'Cennik', 'Regulacja przerzutek – 35 zł. Wymiana dętki – 25 zł plus koszt dętki. Przegląd podstawowy – 100 zł za rower. Obejmuje sprawdzenie kół, hamulców i napędu.'],\n    ['jak-przygotowac-rower', 'Jak przygotować rower do serwisu', 'Zdejmij sakwy i bidon. Zastanów się, kiedy pojawia się problem – na przykład przy zmianie biegu albo hamowaniu. Opowiedz nam o tym przy oddawaniu roweru.'],\n    ['kontakt', 'Kontakt', 'Chcesz zapytać o termin? Opisz krótko usterkę i podaj, kiedy możesz przyprowadzić rower. To formularz pokazowy do projektu na zajęcia.'],\n    ['polityka-prywatnosci', 'Polityka prywatności', 'Koło Działa to fikcyjna firma przygotowana na zajęcia. Do testów formularza używaj przykładowych danych.'],\n];\n\nforeach ($pages as [$slug, $title, $text]) {\n    $content = '<p>' . esc_html($text) . '</p>';\n    if ($slug === 'kontakt') {\n        $forms = get_posts(['post_type' => 'wpcf7_contact_form', 'numberposts' => 1]);\n        if ($forms) {\n            $content .= PHP_EOL . '[contact-form-7 id=\"' . $forms[0]->ID . '\"]';\n        }\n    }\n    $content .= '<p><small>Tekst opracowany z pomocą ChatGPT.</small></p>';\n    $existing = get_page_by_path($slug);\n    $id = wp_insert_post([\n        'ID' => $existing ? $existing->ID : 0,\n        'post_type' => 'page',\n        'post_status' => 'publish',\n        'post_name' => $slug,\n        'post_title' => $title,\n        'post_content' => $content,\n    ], true);\n    if (is_wp_error($id)) {\n        throw new RuntimeException($id->get_error_message());\n    }\n    if ($slug === 'start') {\n        update_option('page_on_front', $id);\n        update_option('show_on_front', 'page');\n    }\n    if ($slug === 'polityka-prywatnosci') {\n        update_option('wp_page_for_privacy_policy', $id);\n    }\n}\n\n$starter = get_post(1);\nif ($starter && $starter->post_type === 'post' && in_array($starter->post_name, ['hello-world', 'witaj-swiecie'], true)) {\n    wp_delete_post(1, true);\n}\n$sample = get_page_by_path('sample-page');\nif ($sample) {\n    wp_delete_post($sample->ID, true);\n}"
+    }
+  ]
+}
