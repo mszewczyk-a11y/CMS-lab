@@ -30,5 +30,13 @@ W naszym serwisie ważne jest to, że pracownik może sam zmienić cenę przegl�
 Rozważałem też Shopify, ale firma przyjmuje rowery do naprawy na miejscu i nie potrzebuje koszyka ani płatności online.
 
 ## Użycie AI
+L1
+Korzystałem z ChatGPT przy konfiguracji WordPressa, rozwiązaniu problemu z adresem logowania i przygotowaniu szkicu opisu firmy oraz person. ChatGPT pomógł mi w sworzeniu blueprintu. 
+L2
+AI generowało zdjęcia oraz niektóre teksty na stronie oraz Pomogło w przygotowaniu pliku PHP.
 
-Korzystałem z ChatGPT przy konfiguracji WordPressa, rozwiązaniu problemu z adresem logowania i przygotowaniu szkicu opisu firmy oraz person. ChatGPT pomógł mi w sworzeniu blueprintu. AI generowało zdjęcia oraz niektóre teksty na stronie oraz Pomogło w przygotowaniu pliku PHP.
+L3
+AI wykorzystałem do:
+-dostosowania wyglądu strony i napisania kodu CSS,
+-dobrania kolorów i sprawdzenia kontrastu,
+-przeprowadzenia testów dostępności Lighthouse, WAVE, axe i NVDA,
