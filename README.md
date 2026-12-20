@@ -15,9 +15,10 @@ Koło Działa to fikcyjny serwis rowerowy. Robimy przeglądy, regulujemy hamulce
 ```text
 Strona główna
 ├── O nas
-├── Usługi
+├── Oferta
 ├── Cennik
 ├── Jak przygotować rower do serwisu
+├── Aktualności
 ├── Kontakt
 └── Polityka prywatności
 ```
